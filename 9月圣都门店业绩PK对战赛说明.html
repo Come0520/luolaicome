@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9月圣都门店业绩PK对战赛说明</title>
+    <style>
+        /* CSS变量定义 */
+        :root {
+            --primary-color: #cd9d76; /* 罗莱暖棕橙 */
+            --secondary-color: #f5e6cd; /* 浅杏米 */
+            --text-color: #9b6e4b; /* 暖木棕 */
+            --accent-color-1: #f0c8be; /* 柔雾粉 */
+            --accent-color-2: #e1be91; /* 浅金棕 */
+            --accent-color-3: #557387; /* 墨灰蓝 */
+            --bg-color: #faf8f5; /* 米白 */
+            --card-bg: #e6d7c3; /* 浅咖灰 */
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+        }
+
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e5e7eb;
+            padding: var(--spacing-md);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .toc-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .toc-list a {
+            display: block;
+            padding: var(--spacing-xs) 0;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            transform-origin: left center;
+        }
+
+        .toc-list a:hover {
+            color: var(--primary-color);
+            transform: scale(1.02);
+        }
+
+        .toc-list .toc-h3 {
+            padding-left: 10px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .toc-list a.active {
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: var(--spacing-xs);
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            transform: scale(1.05);
+        }
+
+        /* 主内容区样式 */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--spacing-lg);
+        }
+
+        header {
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: var(--spacing-xl) 0 var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--accent-color-3);
+            margin: var(--spacing-lg) 0 var(--spacing-sm);
+        }
+
+        p {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-color);
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-md) 0 var(--spacing-xl);
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--secondary-color);
+        }
+
+        tr:hover {
+            background-color: var(--card-bg);
+        }
+
+        /* 列表样式 */
+        ul, ol {
+            margin: var(--spacing-md) 0 var(--spacing-lg) var(--spacing-lg);
+            color: var(--text-color);
+        }
+
+        li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* 引用样式 */
+        blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        /* 分隔线 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: var(--secondary-color);
+            margin: var(--spacing-xl) 0;
+        }
+
+        /* 强调样式 */
+        strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* 数学公式样式 */
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: var(--secondary-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: var(--spacing-lg) 0;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: var(--spacing-xl);
+            border-top: 1px solid var(--secondary-color);
+        }
+
+        /* 图片样式 */
+        .image-container {
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: var(--spacing-xs);
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: var(--spacing-md);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .sidebar {
+                padding: var(--spacing-sm);
+            }
+
+            .main-content {
+                padding: var(--spacing-sm);
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: var(--spacing-xs);
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="罗莱logo/现行logo.png" alt="罗莱Logo">
+            </div>
+            <h3 class="toc-title">目录</h3>
+            <ul class="toc-list">
+                <li><a href="#intro">引言</a></li>
+                <li><a href="#purpose">一、PK目的</a></li>
+                <li><a href="#time">二、PK时间</a></li>
+                <li><a href="#indicators">三、考核指标与评分规则</a></li>
+                <li><a href="#scoring">四、总分计算与胜负判定</a></li>
+                <li><a href="#matchups">五、PK对阵</a></li>
+                <li><a href="#data">六、数据收集与通报</a></li>
+                <li><a href="#rewards">七、奖惩措施</a></li>
+                <li><a href="#appendix">八、附录：总分计算示例</a></li>
+            </ul>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header>
+                <h1>9月圣都门店业绩PK对战赛说明</h1>
+            </header>
+
+            <section id="intro">
+                <div class="card">
+                    <p>为激发门店活力，营造"比、学、赶、超"的竞争氛围，经公司研究，特制定9月业绩冲刺方案，现就本次门店PK对战赛规则说明如下。</p>
+                </div>
+            </section>
+
+            <section id="purpose">
+                <h2>一、PK目的</h2>
+                <p>激发门店活力，营造"比、学、赶、超"的竞争氛围，经公司研究，特制定9月业绩冲刺方案，现就本次门店PK对战赛规则说明如下。</p>
+            </section>
+
+            <section id="time">
+                <h2>二、PK时间</h2>
+                <p>2025年9月1日 - 2025年9月30日（数据以月底最终业绩为准）</p>
+            </section>
+
+            <section id="indicators">
+                <h2>三、考核指标与评分规则</h2>
+                <p>本次PK采用 <strong>"月度综合评分法"</strong>，总分为各维度评分加权之和。具体规则如下：</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>考核维度</th>
+                            <th>权重</th>
+                            <th>评分规则说明</th>
+                            <th>示例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. 业绩达成</strong></td>
+                            <td><strong>60%</strong></td>
+                            <td><strong>得分 = (该门店实际业绩 / PK对战目标业绩标准值) × 100</strong><br><em>注：目标得分上限为100分</em></td>
+                            <td>A店为50万，B店为30万<br>A得分：(50/50)*100 = 100分<br>B得分：(30/50)*100 = 60分</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. 月度业绩增长率</strong></td>
+                            <td><strong>30%</strong></td>
+                            <td><strong>得分 = 实际业绩增长率 × 100</strong><br><em>注：业绩增长率超过100%的，按实际数据计算（如125%业绩，则得分125分）。</em></td>
+                            <td>A店增长率为90% → 得分：90分<br>B店增长率为110% → 得分：110分</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. 新客户开发率</strong></td>
+                            <td><strong>10%</strong></td>
+                            <td><strong>目标标准：行业平均3%</strong><br><strong>得分 = (实际新客户开发率 / 3%) × 100</strong><br><em>注：新店以3000元为新客户成交标准计算开发率。</em></td>
+                            <td>A店开发率为4% → 得分：(4%/3%)*100 ≈ 133分<br>B店新店新客3300元 → 开发率10% → 得分：(10%/3%)*100 ≈ 333分</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="scoring">
+                <h2>四、总分计算与胜负判定</h2>
+                <p><strong>综合总分 = (业绩达成得分 × 60%) + (业绩增长率得分 × 30%) + (新客户开发率得分 × 10%)</strong></p>
+                
+                <p><strong>胜负判定规则：</strong></p>
+                <ul>
+                    <li>综合总分的高者，即为本次PK的胜利者。</li>
+                    <li>若出现平局，则<strong>业绩达成</strong>的高者获胜。</li>
+                </ul>
+            </section>
+
+            <hr>
+
+            <section id="matchups">
+                <h2>五、PK对阵</h2>
+                <p>根据区域划分，结合历史业绩情况安排对战如下：</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PK组别</th>
+                            <th>门店A</th>
+                            <th>门店B</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>北区对战</strong></td>
+                            <td>上海店</td>
+                            <td>杭州店</td>
+                            <td>重点市场</td>
+                        </tr>
+                        <tr>
+                            <td><strong>南区对战</strong></td>
+                            <td>广州店</td>
+                            <td>深圳店</td>
+                            <td>战略重镇</td>
+                        </tr>
+                        <tr>
+                            <td><strong>西部战区</strong></td>
+                            <td>成都店</td>
+                            <td>重庆店</td>
+                            <td>区域对标</td>
+                        </tr>
+                        <tr>
+                            <td><strong>新店挑战</strong></td>
+                            <td>南京店</td>
+                            <td>武汉店</td>
+                            <td>同一批次开店</td>
+                        </tr>
+                        <tr>
+                            <td><strong>......</strong></td>
+                            <td>...</td>
+                            <td>...</td>
+                            <td>...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <hr>
+
+            <section id="data">
+                <h2>六、数据收集与通报</h2>
+                <ol>
+                    <li><strong>数据收集：</strong>所有业绩数据均以公司统一门店销售系统数据为准。</li>
+                    <li><strong>通报频率：</strong>
+                        <ul>
+                            <li><strong>每周一：</strong>公司总部公布数据统计结果与得分排名。</li>
+                            <li><strong>月底最后3日前：</strong>公司最终确认PK赛结果。</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="rewards">
+                <h2>七、奖惩措施</h2>
+                
+                <p><strong>奖励（获胜方）：</strong></p>
+                <ol>
+                    <li><strong>PK奖金：</strong>获胜方团队的PK奖金池2000元。</li>
+                    <li><strong>荣誉奖牌：</strong>颁发"9月北区战神"等称号，并存入公司荣誉档案。</li>
+                    <li><strong>公司奖励积分：</strong>获胜团队成员每人获得4分积分，共800分。</li>
+                </ol>
+                
+                <p><strong>惩罚（失败方）：</strong></p>
+                <ol>
+                    <li>接受PK惩罚（如为获胜方奖金池）。</li>
+                    <li>失败方团队需要在9月底会议上公开检讨失败原因。</li>
+                </ol>
+            </section>
+
+            <hr>
+
+            <section id="appendix">
+                <h2>八、附录：总分计算示例</h2>
+                <p>假设 <strong>上海店（A）</strong> 与 <strong>深圳店（B）</strong> 进行PK，9月数据如下：</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>项目</th>
+                            <th>上海店（A）</th>
+                            <th>深圳店（B）</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>目标业绩</strong></td>
+                            <td>¥700,000</td>
+                            <td>¥500,000</td>
+                            <td>A为标准值</td>
+                        </tr>
+                        <tr>
+                            <td><strong>月度业绩</strong></td>
+                            <td>¥680,000</td>
+                            <td>¥450,000</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>业绩增长率</strong></td>
+                            <td>102.94%</td>
+                            <td>111.11%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>8月新客户</strong></td>
+                            <td>¥11,800</td>
+                            <td>¥5,100</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>9月新客户</strong></td>
+                            <td>¥12,500</td>
+                            <td>¥5,500</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>新客户增长率</strong></td>
+                            <td><strong>+5.93%</strong></td>
+                            <td><strong>+7.84%</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p><strong>评分计算：</strong></p>
+                <ol>
+                    <li><strong>业绩达成得分：</strong>
+                        <ul>
+                            <li>A得分：(70万 / 70万) * 100 = 100分</li>
+                            <li>B得分：(50万 / 70万) * 100 ≈ 71.43分</li>
+                        </ul>
+                    </li>
+                    <li><strong>业绩增长率得分：</strong>
+                        <ul>
+                            <li>A得分：102.94分</li>
+                            <li>B得分：111.11分</li>
+                        </ul>
+                    </li>
+                    <li><strong>新客户开发率得分</strong>（目标标准3%）：
+                        <ul>
+                            <li>A得分：(5.93% / 3%) * 100 ≈ 197.67分</li>
+                            <li>B得分：(7.84% / 3%) * 100 ≈ 261.33分</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>综合总分：</strong></p>
+                <ul>
+                    <li><strong>上海店总分</strong> = (100 * 0.6) + (102.94 * 0.3) + (197.67 * 0.1) = 60 + 30.88 + 19.77 = <strong>110.65</strong>分</li>
+                    <li><strong>深圳店总分</strong> = (71.43 * 0.6) + (111.11 * 0.3) + (261.33 * 0.1) = 42.86 + 33.33 + 26.13 = <strong>102.32</strong>分</li>
+                </ul>
+                
+                <p><strong>结论：</strong>虽然深圳店在业绩增长率和新客户开发率方面领先，但上海店凭借更高的业绩达成，最终以<strong>110.65分</strong>战胜深圳店的<strong>102.32分</strong>，赢得PK。</p>
+            </section>
+
+            <footer>
+                <p>© 2025 圣都门店管理中心 版权所有</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // 滚动监听，高亮当前章节
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.toc-list a');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
